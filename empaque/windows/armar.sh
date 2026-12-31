@@ -2,7 +2,8 @@
 # Desde macOS o Linux deja en dist/windows todo lo que necesita Pulso en un Windows limpio.
 set -euo pipefail
 raiz="$(cd "$(dirname "$0")/../.." && pwd)"
-herramientas="${HERRAMIENTAS:-$HOME/.local/opt/windows-cruzado}"
+export HERRAMIENTAS="${HERRAMIENTAS:-$HOME/.local/opt/windows-cruzado}"
+herramientas="$HERRAMIENTAS"
 qt="$herramientas/Qt/6.12.1/llvm-mingw_64" salida="$raiz/dist/windows/Pulso"
 objdump="$herramientas/llvm-mingw/bin/llvm-objdump" sistema="$herramientas/llvm-mingw/x86_64-w64-mingw32/bin"
 cd "$raiz"

@@ -32,7 +32,8 @@ Así que hice Pulso. Me gustó tanto cómo quedó en el Mac que lo llevé tambi�
 
 ![Verde: va sobrado. Naranja: está exigido. Rojo lleno: se quedó sin aire](docs/imagenes/colores.png)
 
-Mientras todo esté en verde, olvídate de Pulso. Si algo se pone rojo, dale un clic y te muestra qué programa es.
+Mientras todo esté en verde, olvídate de Pulso. Si algo se pone rojo, dale un clic: te dice
+qué está mal y qué programas tienen ocupado el procesador.
 
 | Medidor | Lo que te dice |
 |---|---|
@@ -87,7 +88,7 @@ curl -fsSL https://raw.githubusercontent.com/andresgarcia0313/pulso/main/instala
 <summary><b>Linux</b></summary>
 
 Está hecho para KDE Plasma 6.2 o posterior, en equipos de 64 bits (x86_64). En otros escritorios sale un solo icono en
-la bandeja con el medidor que esté peor; ahí lo he probado muy poco, así que cuéntame cómo te va.
+la bandeja con el medidor que esté peor; ahí todavía no lo he probado bien, así que cuéntame cómo te va.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/andresgarcia0313/pulso/main/instalar.sh | bash

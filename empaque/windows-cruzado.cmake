@@ -1,6 +1,11 @@
 # Compila para Windows desde macOS o Linux con llvm-mingw y el Qt oficial win64_llvm_mingw.
 #   cmake -S interfaz -B build-windows -G Ninja --toolchain empaque/windows-cruzado.cmake
-set(HERRAMIENTAS "$ENV{HOME}/.local/opt/windows-cruzado" CACHE PATH "Carpeta con llvm-mingw y Qt")
+# Por variable de entorno, porque CMake vuelve a leer este archivo en cada prueba del compilador.
+if(DEFINED ENV{HERRAMIENTAS})
+    set(HERRAMIENTAS "$ENV{HERRAMIENTAS}")
+else()
+    set(HERRAMIENTAS "$ENV{HOME}/.local/opt/windows-cruzado")
+endif()
 set(CMAKE_SYSTEM_NAME Windows)
 set(CMAKE_SYSTEM_PROCESSOR x86_64)
 set(TRIPLE x86_64-w64-mingw32)
