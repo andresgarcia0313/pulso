@@ -10,9 +10,10 @@ bajar() {
     local archivo="$serie$2$sufijo"
     curl -fsSL --retry 3 -o "$destino/$archivo" "$base/$1/$archivo"
     echo "$(curl -fsSL --retry 3 "$base/$1/$archivo.sha1" | cut -c1-40)  $destino/$archivo" | sha1sum -c
-    7z x -y -bso0 -o"$destino" "$destino/$archivo"
+    7z x -y -bso0 -o"$qt" "$destino/$archivo"
 }
-mkdir -p "$destino"
+qt="$destino/6.12.1/llvm-mingw_64"
+mkdir -p "$qt"
 for modulo in qtbase qtsvg qtdeclarative; do bajar qt.qt6.6121.win64_llvm_mingw "$modulo"; done
 bajar qt.qt6.6121.addons.qtshadertools.win64_llvm_mingw qtshadertools
-test -d "$destino/6.12.1/llvm-mingw_64/lib/cmake"
+test -d "$qt/lib/cmake/Qt6Quick"
