@@ -1,0 +1,19 @@
+name: Algo falló
+description: No se instaló, no aparece o muestra algo raro
+title: "Falla: "
+labels: [bug]
+body:
+  - type: textarea
+    id: falla
+    attributes:
+      label: ¿Qué pasó?
+      description: Qué hiciste y qué viste. Si puedes, pega una captura, pero revisa que no se vea nada privado.
+    validations:
+      required: true
+  - type: input
+    id: sistema
+    attributes:
+      label: Tu sistema
+      placeholder: "Windows 11 24H2, macOS 15.2, Kubuntu 26.04..."
+    validations:
+      required: true

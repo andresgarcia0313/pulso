@@ -22,10 +22,10 @@ if [ "${1:-}" = "--quitar" ]; then
     exit 0
 fi
 
-command -v systemctl >/dev/null || { echo "Pulso necesita systemd para arrancar con su sesión." >&2; exit 1; }
+command -v systemctl >/dev/null || { echo "Pulso necesita systemd para arrancar con tu sesión." >&2; exit 1; }
 faltan="$(ldd "$aqui/bin/pulso" "$aqui/plugins/platforms/libqwayland.so" 2>&1 | awk '/not found/ {print "  " $0}' | sort -u)"
 if [ -n "$faltan" ]; then
-    printf 'A su Linux le falta algo que Pulso necesita; no se instaló nada:\n%s\n' "$faltan" >&2
+    printf 'A tu Linux le falta algo que Pulso necesita; no se instaló nada:\n%s\n' "$faltan" >&2
     exit 1
 fi
 
@@ -58,8 +58,8 @@ if hay_plasma; then
     # Al primer panel superior; si no hay, al primero que exista. Solo si aún no está puesto.
     plasma 'const ps = panels(); if (!ps.some(p => p.widgets("co.andres.pulso").length)) {
         const p = ps.find(p => p.location === "top" && p.screen === 0) || ps[0]; if (p) p.addWidget("co.andres.pulso"); }'
-    echo "Listo: los seis medidores ya están en su panel. Un clic abre el detalle."
+    echo "Listo: los seis medidores ya están en tu panel. Un clic abre el detalle."
 else
     echo "Listo: Pulso ya está en la bandeja del sistema. Un clic abre el detalle."
 fi
-echo "¿Qué le pareció? Cuénteme: https://github.com/andresgarcia0313/pulso/issues/new/choose"
+echo "¿Qué te pareció? Cuéntame: https://github.com/andresgarcia0313/pulso/issues/new/choose"

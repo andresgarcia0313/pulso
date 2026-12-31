@@ -1,5 +1,5 @@
 #!/bin/bash
-# Instala Pulso en Mac o Linux, solo para su usuario y sin pedir clave de administrador.
+# Instala Pulso en Mac o Linux, solo para tu usuario y sin pedir clave de administrador.
 #   curl -fsSL https://raw.githubusercontent.com/andresgarcia0313/pulso/main/instalar.sh | bash
 # Para quitarlo: la misma orden terminada en «| bash -s -- --quitar»
 set -euo pipefail
@@ -28,7 +28,7 @@ principal() {
         obtenida="$(shasum -a 256 "$trabajo/$paquete")"
     fi
     if [ -z "$esperada" ] || [ "$esperada" != "${obtenida%% *}" ]; then
-        echo "La descarga no coincide con la publicada. No se instaló nada; intente de nuevo." >&2
+        echo "La descarga no coincide con la publicada. No se instaló nada; intenta de nuevo." >&2
         exit 1
     fi
 

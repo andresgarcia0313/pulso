@@ -15,9 +15,9 @@ VIAddVersionKey "FileVersion" "${VERSION}"
 VIAddVersionKey "ProductVersion" "${VERSION}"
 VIAddVersionKey "LegalCopyright" "Andrés García, licencia MIT"
 !define MUI_ICON "..\..\interfaz\recursos\pulso.ico"
-!define MUI_FINISHPAGE_TITLE "Listo, Pulso ya está en su barra"
-!define MUI_FINISHPAGE_TEXT "Busque seis medidores junto al reloj. Un clic abre el detalle.$\r$\n$\r$\nPara quitarlo: Configuración > Aplicaciones > Pulso."
-!define MUI_FINISHPAGE_LINK "Cuénteme qué le pareció"
+!define MUI_FINISHPAGE_TITLE "Listo, Pulso ya está en tu barra"
+!define MUI_FINISHPAGE_TEXT "Busca seis medidores junto al reloj. Un clic abre el detalle.$\r$\n$\r$\nPara quitarlo: Configuración > Aplicaciones > Pulso."
+!define MUI_FINISHPAGE_LINK "Cuéntame qué te pareció"
 !define MUI_FINISHPAGE_LINK_LOCATION "https://github.com/andresgarcia0313/pulso/issues/new/choose"
 !insertmacro MUI_PAGE_INSTFILES
 !insertmacro MUI_PAGE_FINISH

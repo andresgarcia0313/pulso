@@ -43,5 +43,5 @@ plutil -lint -s "$agente"
 for _ in 1 2 3 4 5; do launchctl bootstrap "gui/$(id -u)" "$agente" 2>/dev/null && break; sleep 1; done
 sleep 2
 launchctl print "$servicio" | grep 'state = running' >/dev/null || { echo "Pulso no quedó corriendo." >&2; exit 1; }
-echo "Listo: los seis medidores ya están en su barra de menús. Un clic abre el detalle."
-echo "¿Qué le pareció? Cuénteme: https://github.com/andresgarcia0313/pulso/issues/new/choose"
+echo "Listo: los seis medidores ya están en tu barra de menús. Un clic abre el detalle."
+echo "¿Qué te pareció? Cuéntame: https://github.com/andresgarcia0313/pulso/issues/new/choose"

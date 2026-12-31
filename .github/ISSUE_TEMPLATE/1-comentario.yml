@@ -1,0 +1,16 @@
+name: Qué me pareció
+description: Lo que te gustó, lo que no y lo que le falta
+title: "Comentario: "
+body:
+  - type: textarea
+    id: comentario
+    attributes:
+      label: Cuéntame
+      description: Con dos líneas basta. Lo que no te gustó es lo que más me sirve.
+    validations:
+      required: true
+  - type: dropdown
+    id: sistema
+    attributes:
+      label: ¿Dónde lo usas?
+      options: [Windows 11, Mac, Linux con KDE, Otro Linux, Todavía no lo instalo]
