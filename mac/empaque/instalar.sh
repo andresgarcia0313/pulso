@@ -16,6 +16,12 @@ cerrar() {
     for _ in 1 2 3 4 5 6; do pgrep -xf "$binario( --colocar)?" >/dev/null || break; sleep 0.5; done
 }
 
+# Si ya hay otro programa con el mismo nombre, no se toca.
+if [ -e "$app" ] && [ "$(plutil -extract CFBundleIdentifier raw "$app/Contents/Info.plist" 2>/dev/null)" != co.andres.pulso ]; then
+    echo "En $app hay algo que no es este Pulso. No se tocó nada." >&2
+    exit 1
+fi
+
 if [ "${1:-}" = "--quitar" ]; then
     cerrar
     rm -rf -- "${app:?}"

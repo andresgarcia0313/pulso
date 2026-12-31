@@ -8,15 +8,24 @@ datos="$HOME/.local/share" destino="$HOME/.local/opt/pulso"
 plasma() { busctl --user call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell evaluateScript s "$1" >/dev/null; }
 hay_plasma() { command -v kpackagetool6 >/dev/null && busctl --user status org.kde.plasmashell >/dev/null 2>&1; }
 
+# Si ya hay otro programa con el mismo nombre, no se toca.
+if [ -e "$destino" ] && ! grep -q co.andres.Pulso "$destino/bin/pulso" 2>/dev/null; then
+    echo "En $destino hay algo que no es este Pulso. No se tocó nada." >&2
+    exit 1
+fi
+enlace="$HOME/.local/bin/pulso"
+enlace_propio() { [ "$(readlink "$enlace" 2>/dev/null)" = "$destino/bin/pulso" ]; }
+
 if [ "${1:-}" = "--quitar" ]; then
     if hay_plasma; then
         plasma 'for (const p of panels()) p.widgets("co.andres.pulso").forEach(w => w.remove())' || true
         kpackagetool6 --type Plasma/Applet --remove co.andres.pulso >/dev/null || true
     fi
     systemctl --user disable --now pulso.service || true
+    ! enlace_propio || rm -f -- "${enlace:?}"
     rm -rf -- "${destino:?}"
     rm -f -- "${HOME:?}/.config/systemd/user/pulso.service" "${datos:?}/dbus-1/services/co.andres.Pulso.service" \
-        "${datos:?}/applications/co.andres.Pulso.desktop" "${HOME:?}/.local/bin/pulso" \
+        "${datos:?}/applications/co.andres.Pulso.desktop" \
         "${datos:?}/icons/hicolor/scalable/apps/co.andres.Pulso.svg"
     echo "Pulso quedó desinstalado."
     exit 0
@@ -37,7 +46,7 @@ cp -r "$aqui"/{bin,lib,plugins,qml,LICENSE,TERCEROS.md,licencias} "$destino.nuev
 mv "$destino.nuevo" "$destino"
 
 mkdir -p "$HOME/.local/bin"
-ln -sfn "$destino/bin/pulso" "$HOME/.local/bin/pulso"
+if [ ! -e "$enlace" ] || enlace_propio; then ln -sfn "$destino/bin/pulso" "$enlace"; fi
 install -Dm644 "$aqui/datos/co.andres.Pulso.svg" "$datos/icons/hicolor/scalable/apps/co.andres.Pulso.svg"
 install -Dm644 "$aqui/datos/co.andres.Pulso.desktop" "$datos/applications/co.andres.Pulso.desktop"
 install -Dm644 "$aqui/datos/co.andres.Pulso.service" "$datos/dbus-1/services/co.andres.Pulso.service"
@@ -47,6 +56,11 @@ busctl --user call org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DB
 systemctl --user daemon-reload
 systemctl --user enable pulso.service 2>/dev/null
 if ! systemctl --user restart pulso.service; then
+    if [ -e "$destino.previo" ]; then   # vuelve la versión que sí servía
+        rm -rf -- "${destino:?}"
+        mv "$destino.previo" "$destino"
+        systemctl --user restart pulso.service || true
+    fi
     echo "Pulso no arrancó. El motivo sale con: journalctl --user -u pulso -n 20" >&2
     exit 1
 fi

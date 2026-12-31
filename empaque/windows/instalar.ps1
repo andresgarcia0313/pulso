@@ -19,6 +19,13 @@ function Borrar([string]$carpeta) {
     if ($carpeta -like "$env:LOCALAPPDATA\Programs\Pulso*" -and (Test-Path $carpeta)) { Remove-Item $carpeta -Recurse }
 }
 
+# Si ya hay otro programa con el mismo nombre, no se toca.
+$suya = Get-ScheduledTask -TaskName $tarea -ErrorAction SilentlyContinue
+$arranca = if ($suya) { $suya.Actions[0].Execute } else { '' }
+if (($suya -and $arranca -ne "$destino\pulso.exe") -or (-not $suya -and (Test-Path $destino) -and -not (Test-Path "$destino\qt.conf"))) {
+    throw "Ya hay otro programa llamado Pulso en este equipo ($destino). No se tocó nada."
+}
+
 Detener
 if ($Quitar) {
     Unregister-ScheduledTask -TaskName $tarea -Confirm:$false -ErrorAction SilentlyContinue
@@ -45,7 +52,6 @@ try {
     if (Test-Path $previa) { Rename-Item $previa $destino }
     throw
 }
-Borrar $previa
 
 $enlace = (New-Object -ComObject WScript.Shell).CreateShortcut($acceso)
 $enlace.TargetPath = "$destino\pulso.exe"
@@ -73,4 +79,17 @@ Register-ScheduledTask -TaskName $tarea -Force -ErrorAction Stop -Settings $ajus
     -Trigger (New-ScheduledTaskTrigger -AtLogOn -User $quien) `
     -Principal (New-ScheduledTaskPrincipal -UserId $quien -LogonType Interactive -RunLevel Limited) | Out-Null
 Start-ScheduledTask -TaskName $tarea -ErrorAction Stop
+
+# Instalado es que esté corriendo. Si no arranca, vuelve la versión que sí servía.
+$abierto = $false
+foreach ($i in 1..20) {
+    Start-Sleep -Milliseconds 750
+    if (@(Get-Process pulso -ErrorAction SilentlyContinue | Where-Object Path -like "$destino\*").Count -ge 2) { $abierto = $true; break }
+}
+if (-not $abierto) {
+    Detener
+    if (Test-Path $previa) { Borrar $destino; Rename-Item $previa $destino }
+    throw 'Pulso se copió pero no arrancó.'
+}
+Borrar $previa
 "Pulso quedó instalado en $destino"

@@ -8,14 +8,14 @@
 
 | Tu equipo | Haz esto |
 |---|---|
-| **Windows 11** | [Descarga el instalador](https://github.com/andresgarcia0313/pulso/releases/latest/download/Pulso-Instalador.exe) y ábrelo |
+| **Windows 11** | [Descarga el instalador](https://github.com/andresgarcia0313/pulso/releases/latest/download/Pulso-Instalador.exe) y ábrelo. Si Windows te avisa, dale en **Más información** y **Ejecutar de todas formas** |
 | **Mac o Linux** | Copia esta línea en la terminal y dale Enter |
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/andresgarcia0313/pulso/main/instalar.sh | bash
 ```
 
-Listo, eso es todo. Mira tu barra: ahí están los seis medidores. Es gratis y no pide clave de administrador.
+Listo, eso es todo. Mira tu barra: ahí están los medidores. Es gratis y no pide clave de administrador.
 
 ## Por qué lo hice
 
@@ -56,6 +56,9 @@ qué está mal y qué programas tienen ocupado el procesador.
 1. Descarga [Pulso-Instalador.exe](https://github.com/andresgarcia0313/pulso/releases/latest/download/Pulso-Instalador.exe) y ábrelo.
 2. Windows te va a decir que no conoce al autor. Es normal: ese aviso se quita pagando un certificado anual y Pulso es
    gratis. Entra en **Más información** y luego en **Ejecutar de todas formas**.
+
+Si no aparece esa opción, tu Windows tiene activo el Control inteligente de aplicaciones, que no deja abrir programas sin
+certificado. No lo apagues solo por Pulso: escríbeme y miramos.
 
 ¿Prefieres PowerShell? Esta línea hace lo mismo:
 
