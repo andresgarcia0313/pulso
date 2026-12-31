@@ -8,7 +8,7 @@ export PATH="$HOME/.cargo/bin:$PATH"
 cd "$raiz"
 
 CC=clang CXX=clang++ cmake -S interfaz -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$qt" \
-    -DCMAKE_SKIP_BUILD_RPATH=ON -DCMAKE_EXE_LINKER_FLAGS='-Wl,-rpath,$ORIGIN/../lib'   # busca Qt en su propio paquete
+    -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON -DCMAKE_INSTALL_RPATH='$ORIGIN/../lib'   # busca Qt en su propio paquete
 nice -n 10 cmake --build build -j "${TAREAS:-4}"
 CARGO_TARGET_DIR=build/rust nice -n 10 cargo test --release --locked -p pulso-nucleo
 LD_LIBRARY_PATH="$qt/lib" QT_QPA_PLATFORM=offscreen build/pruebas
