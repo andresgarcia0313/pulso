@@ -1,0 +1,28 @@
+pulso.exe
+pruebas.exe
+instalar.ps1
+qt.conf
+Qt6Core.dll
+Qt6Gui.dll
+Qt6Widgets.dll
+Qt6Svg.dll
+Qt6Qml*.dll >=5
+Qt6Quick*.dll >=9
+libc++.dll
+libunwind.dll
+platforms/qwindows.dll
+platforms/qoffscreen.dll
+imageformats/qsvg.dll
+iconengines/qsvgicon.dll
+styles/qmodernwindowsstyle.dll
+qml/QtQuick/qmldir
+qml/QtQml/qmldir
+qml/QtCore/qmldir
+qml/QtQuick/Controls/Basic/*.qml >=20
+qml/QtQuick/Effects/qmldir
+qml/QtQuick/Layouts/qmldir
+qml/QtQuick/Shapes/qmldir
+qml/QtQuick/Templates/qmldir
+@min 0
+@sin-inventario
+@sin-citas-archivo

@@ -1,0 +1,14 @@
+{
+    "KPlugin": {
+        "Authors": [{ "Name": "Andrés García" }],
+        "Category": "System Information",
+        "Description": "Temperatura, carga, procesador, memoria, memoria virtual y disco, siempre a la vista en el panel",
+        "Icon": "co.andres.Pulso",
+        "Id": "co.andres.pulso",
+        "License": "MIT",
+        "Name": "Pulso",
+        "Version": "1.0.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

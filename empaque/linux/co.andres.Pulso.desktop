@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Pulso
+Comment=Temperatura, carga, procesador, memoria y disco
+Exec=busctl --user call co.andres.Pulso /co/andres/Pulso co.andres.Pulso1 Alternar ii 0 0
+Icon=co.andres.Pulso
+Categories=System;Monitor;
+StartupNotify=false

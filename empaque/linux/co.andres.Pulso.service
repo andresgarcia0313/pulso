@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=co.andres.Pulso
+Exec=/bin/false
+SystemdService=pulso.service

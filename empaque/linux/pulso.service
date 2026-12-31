@@ -1,0 +1,18 @@
+[Unit]
+Description=Pulso, medidores del equipo
+PartOf=graphical-session.target
+After=graphical-session.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=dbus
+BusName=co.andres.Pulso
+ExecStart=%h/.local/opt/pulso/bin/pulso
+Restart=on-failure
+RestartSec=3
+Nice=5
+MemoryMax=512M
+
+[Install]
+WantedBy=graphical-session.target
